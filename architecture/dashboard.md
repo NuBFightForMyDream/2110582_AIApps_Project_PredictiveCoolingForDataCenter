@@ -7,7 +7,7 @@ A multipage Streamlit app (`app.py` + `app_pages/` + `ui/`) with seven pages in 
 | Page | Main view | Folded under "More detail" |
 |---|---|---|
 | Overview | cover, four headline numbers, the loop in one line, links | — |
-| Ask the agents | task + *Run case*; the answer, status chips, the forecast | options (question, AI model, simulated problems), trace + G3 checks, security and hardware reports, signed answer and raw evidence, case history |
+| Ask the agents | task + *Run case*; the answer as a headline and 3–5 one-line reasons, status chips, the forecast | the full explanation, options (question, AI model, simulated problems), trace + G3 checks, security and hardware reports, signed answer and raw evidence, case history |
 | Results | four headline numbers, scenario picker, energy and overheating bars, one zoom chart | average power, every scenario's numbers, baselines |
 | Data center | five key numbers, the live plant drawing, findings that need action | energy and heat Sankeys, fault trends, every device and the gateway view, installed models |
 | Security | attack picker, minutes above 27 °C with and without the check, the attack chart, the prompt screen | how the defences work, attack numbers, STRIDE and protocols |

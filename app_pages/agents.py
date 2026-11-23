@@ -119,6 +119,26 @@ def status_chips(result):
         st.markdown(" ".join(chips))
 
 
+LINE_ICON = {"now": "thermostat", "risk": "trending_up", "plan": "route", "safety": "shield", "hardware": "memory",
+             "security": "gpp_bad", "data": "sensors_off", "action": "campaign", "fix": "build", "payback": "savings",
+             "saving": "bolt"}
+
+
+def answer_box(result):
+    """The answer as a headline and one short line per reason; the full statement is folded underneath."""
+    lines = result.summary or [("head", result.explanation)]
+    head, reasons = lines[0][1], lines[1:]
+    def line(topic, text):
+        label, sep, rest = text.partition(": ")
+        text = f"**{label}:** {rest}" if sep and len(label) <= 24 else text      # bold "Now:", "Best plan:" for scanning
+        return f":material/{LINE_ICON.get(topic, 'info')}: {text}"
+    body = "  \n".join(line(*r) for r in reasons) or " "
+    alert = st.success if result.status == "completed" else st.warning
+    alert(body, title=head, icon=":material/check_circle:" if result.status == "completed" else ":material/warning:")
+    with st.expander("Full explanation", icon=":material/notes:"):
+        st.markdown(result.explanation)
+
+
 @st.fragment
 def agent_case_panel():
     """Controls, run and results of one case. A fragment: Run case reruns only this part, not the whole page."""
@@ -196,7 +216,7 @@ def agent_case_panel():
                 kpi("Setpoint in use", f"{result.setpoint_in_use:g} °C" if result.setpoint_in_use is not None else "—"),
                 uniform=False)
         status_chips(result)
-        (st.success if result.status == "completed" else st.warning)(result.explanation)
+        answer_box(result)
         ev = result.evidence
         if "upgrades" in ev:
             with st.container(border=True):

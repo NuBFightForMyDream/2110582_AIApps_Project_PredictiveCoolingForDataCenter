@@ -39,7 +39,11 @@ def main():
     print()
     for check in result.checks:
         print(("PASS " if check.passed else "FAIL ") + check.name + (f" — {check.detail}" if check.detail else ""))
-    print(f"\n[{result.status} · {result.decision}] {result.explanation}")
+    (_, head), *reasons = result.summary or [("head", result.explanation)]
+    print(f"\n[{result.status} · {result.decision}] {head}")
+    for _, text in reasons:
+        print(f"  - {text}")
+    print(f"\n{result.explanation}")
 
 
 if __name__ == "__main__":

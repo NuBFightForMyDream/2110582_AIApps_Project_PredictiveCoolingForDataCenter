@@ -31,6 +31,7 @@ from ..security.signing import digest, sign_command
 from . import tools as T
 from .models import CaseRequest, CaseResult, Check, Event, Policy
 from .skills import SKILLS
+from .summary import short_summary
 
 LOG = logging.getLogger("predictive_cooling.agents")
 
@@ -609,6 +610,11 @@ def run_case(request: CaseRequest, ctx: T.AgentContext | None = None, policy: Po
         r.explanation = "The workflow failed; no recommendation was released (" + r.reason_codes[0] + ")."
         rt.event("workflow", "stop", "failed", detail=type(exc).__name__)
     rt.result.elapsed_ms = round((time.monotonic() - rt.started) * 1000, 2)
+    try:                                                               # display only: never breaks a case
+        rt.result.summary = short_summary(rt.result, ctx.fallback_sp)
+    except Exception:
+        LOG.exception("short summary failed")
+        rt.result.summary = [("head", rt.result.explanation)]
     intact, _ = verify_chain([e.model_dump() for e in rt.result.events])
     rt.result.security["audit"] = {"events": len(rt.result.events), "head": rt.result.events[-1].hash if rt.result.events else GENESIS,
                                    "intact": intact}

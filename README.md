@@ -49,7 +49,7 @@ The last command opens the dashboard at http://localhost:8501.
 | Ask the agents | `.venv/bin/python -m predictive_cooling.agents --at "2026-04-21 00:30"`, optionally with `--mode analyze`/`upgrade`, `--fault B5 B6`, `--equipment-fault CRAH-1`, `--attack spoofing`/`replay`/`setpoint_tamper`, `--agent gemini`/`claude` |
 | Rebuild the data | `.venv/bin/python -m predictive_cooling.dataset` and `-m predictive_cooling.hardware` (fixed seeds: identical files) |
 | Redraw the figures | `.venv/bin/pip install -r requirements-dev.txt`, then `.venv/bin/python scripts/make_figures.py` |
-| Run the tests | `.venv/bin/python -m pytest -q` (122 tests, about 2 minutes) |
+| Run the tests | `.venv/bin/python -m pytest -q` (127 tests, about 2 minutes) |
 
 ## How it works
 

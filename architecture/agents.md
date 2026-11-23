@@ -61,3 +61,10 @@ safety rule R1 moves toward the 20 °C fallback. At `--at "2026-04-29 05:30"` th
 (21 °C), but the Hardware Engineer reports lost N+1 capacity (clogging CRAH-2 filter) and a worn pump bearing, so rule R5 keeps
 20 °C. With `--attack spoofing` at 21 Apr 02:00 the Security Analyst sees B4–B6 reading ~2.9 °C cooler than their PDU power allows:
 status `security_alert`, the AI is withheld and R6 keeps the room no warmer than now.
+
+## The answer for people
+
+S5 writes one deterministic statement (`explanation`, kept in the CLI output, the case history and the signed record).
+`agents/summary.py` turns the same verified evidence into `summary`: a headline (what to do) and a few one-line reasons
+(now, if we hold, the chosen plan, any safety rule, hardware or security finding). Lines that would only say "all fine" are
+left out; the dashboard shows those checks as status chips.

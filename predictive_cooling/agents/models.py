@@ -95,6 +95,7 @@ class CaseResult(BaseModel):
     checks: list[Check] = Field(default_factory=list)  # G3 verification list
     reason_codes: list[str] = Field(default_factory=list)
     explanation: str = ""
+    summary: list[tuple[str, str]] = Field(default_factory=list)   # (topic, short line) for people; first is "head"
     agent_notes: dict[str, str] = Field(default_factory=dict)
     events: list[Event] = Field(default_factory=list)
     security: dict = Field(default_factory=dict)       # G1 prompt screen, G4 output guard, audit-chain head
